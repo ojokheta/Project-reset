@@ -1,10 +1,7 @@
-'use client'
+import Link from 'next/link'
+import { PageNavigator } from './PageNavigator'
 
 export function SiteFooter() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <>
       <footer className="site-footer" role="contentinfo">
@@ -67,28 +64,28 @@ export function SiteFooter() {
               <h3 className="footer-heading">Quick Links</h3>
               <ul className="footer-links">
                 <li>
-                  <a href="#top">Home / Overview</a>
+                  <Link href="/">Home / Overview</Link>
                 </li>
                 <li>
-                  <a href="#about">About &amp; How RESET Works</a>
+                  <Link href="/about">About &amp; How RESET Works</Link>
                 </li>
                 <li>
-                  <a href="#ethics">Safeguarding &amp; Ethics</a>
+                  <Link href="/about#ethics">Safeguarding &amp; Ethics</Link>
                 </li>
                 <li>
-                  <a href="#purpose">Core Areas &amp; Purpose</a>
+                  <Link href="/purpose">Purpose &amp; Core Areas</Link>
                 </li>
                 <li>
-                  <a href="#get-help">Get Help (RESET Connect)</a>
+                  <Link href="/purpose#roadmap">2026 Action Plan &amp; Roadmap</Link>
                 </li>
                 <li>
-                  <a href="#get-involved">Volunteer Structure &amp; Training</a>
+                  <Link href="/help">Get Help (RESET Connect)</Link>
                 </li>
                 <li>
-                  <a href="#roadmap">2026 Action Plan &amp; Roadmap</a>
+                  <Link href="/involve">Volunteer Structure &amp; Training</Link>
                 </li>
                 <li>
-                  <a href="#contact">Private Contact Form</a>
+                  <Link href="/contact">Private Contact Form</Link>
                 </li>
               </ul>
             </div>
@@ -146,9 +143,9 @@ export function SiteFooter() {
                 <p>
                   <strong>Coordination Form:</strong>
                   <br />
-                  <a href="#contact" style={{ color: 'var(--brand-lime)', fontWeight: 700 }}>
+                  <Link href="/contact" style={{ color: 'var(--brand-lime)', fontWeight: 700 }}>
                     Write to the RESET Desk →
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>
@@ -159,9 +156,11 @@ export function SiteFooter() {
             <p>In an emergency, contact campus security or local emergency services immediately.</p>
           </div>
         </div>
+
+        <PageNavigator />
       </footer>
 
-      <div className="floating-actions" aria-label="Quick Actions">
+      <div className="floating-actions" aria-label="Quick Support">
         <a
           href="https://wa.me/2347047027605"
           target="_blank"
@@ -170,14 +169,6 @@ export function SiteFooter() {
         >
           💬 WhatsApp Help
         </a>
-        <button
-          type="button"
-          className="float-top"
-          onClick={scrollToTop}
-          aria-label="Return to top of page"
-        >
-          ↑ TOP
-        </button>
       </div>
     </>
   )

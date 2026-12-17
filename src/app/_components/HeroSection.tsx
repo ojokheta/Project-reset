@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const HERO_PILLARS = [
   {
     tag: '01 • Prevention',
@@ -5,6 +7,7 @@ const HERO_PILLARS = [
     desc: 'Honest, stigma-free awareness across halls and faculties before harm escalates.',
     image: '/images/image1.webp',
     alt: 'Foundation outreach and student education at University of Ibadan',
+    href: '/about',
   },
   {
     tag: '02 • First Contact',
@@ -12,6 +15,7 @@ const HERO_PILLARS = [
     desc: 'Private, low-barrier entry points via QR posters, online forms, and trained peers.',
     image: '/images/image2.webp',
     alt: 'Campus peer connection and support outreach',
+    href: '/help',
   },
   {
     tag: '03 • Warm Referral',
@@ -19,6 +23,7 @@ const HERO_PILLARS = [
     desc: 'Safe, supervised introductions to qualified professionals and approved clinical pathways.',
     image: '/images/image3.webp',
     alt: 'University support network and referral pathways',
+    href: '/help',
   },
   {
     tag: '04 • Recovery',
@@ -26,6 +31,7 @@ const HERO_PILLARS = [
     desc: 'Recovery-friendly student circles and routines that support lasting renewal.',
     image: '/images/image4.webp',
     alt: 'Students thriving in a recovery-friendly community',
+    href: '/purpose',
   },
 ]
 
@@ -86,21 +92,21 @@ export function HeroSection() {
               peer education, and warm referrals—so asking for help feels safe, private, and possible.
             </p>
             <div className="hero-actions">
-              <a href="#get-help" className="btn btn-lime">
+              <Link href="/help" className="btn btn-lime">
                 RESET Connect (Get Help) →
-              </a>
-              <a href="#contact" className="btn btn-outline-green">
+              </Link>
+              <Link href="/contact" className="btn btn-outline-green">
                 Talk to Us Privately
-              </a>
-              <a href="#about" className="btn btn-green">
+              </Link>
+              <Link href="/about" className="btn btn-green">
                 How RESET Works
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="hero-4-grid">
             {HERO_PILLARS.map((card) => (
-              <div key={card.title} className="hero-vertical-card">
+              <Link key={card.title} href={card.href} className="hero-vertical-card">
                 <img
                   src={card.image}
                   alt={card.alt}
@@ -111,7 +117,7 @@ export function HeroSection() {
                   <h2 className="card-pillar-title">{card.title}</h2>
                   <p className="card-pillar-desc">{card.desc}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 /**
  * Simple, understated IntersectionObserver fade-in for below-the-fold sections
- * and cards — mirrors the reference site's lightweight progressive reveal.
+ * and cards — re-initializes on route changes across the multi-page site.
  */
 export function SimpleReveal() {
+  const pathname = usePathname()
+
   useEffect(() => {
     if (
       !('IntersectionObserver' in window) ||
@@ -17,7 +20,7 @@ export function SimpleReveal() {
 
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        'section, .hero-vertical-card, .pathway-card, .gateway-card, .classic-card, .core-card, .role-card, .dark-card',
+        'main section, .hero-vertical-card, .pathway-card, .gateway-card, .classic-card, .core-card, .role-card, .dark-card',
       ),
     )
 
@@ -51,7 +54,7 @@ export function SimpleReveal() {
       observer.disconnect()
       document.documentElement.classList.remove('classic-motion-ready')
     }
-  }, [])
+  }, [pathname])
 
   return null
 }
